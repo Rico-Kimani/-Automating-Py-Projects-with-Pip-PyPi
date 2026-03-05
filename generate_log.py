@@ -1,34 +1,30 @@
 from datetime import datetime
-import requests
 
 
-def write_log():
-    log_data = [
+def generate_log(log_data):
+    # Validate input
+    if not isinstance(log_data, list):
+        raise ValueError("Input must be a list")
+
+    # Create filename log_YYYYMMDD.txt
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
+
+    # Write data to file
+    with open(filename, "w") as file:
+        for entry in log_data:
+            file.write(f"{entry}\n")
+
+    # Confirmation message
+    print(f"Log written to {filename}")
+
+    return filename
+
+
+if __name__ == "__main__":
+    logs = [
         "User logged in",
         "User updated profile",
         "Report exported"
     ]
 
-    filename = f"log_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
-
-    with open(filename, "w") as file:
-        for entry in log_data:
-            file.write(f"{entry}\n")
-
-    print(f"Log written to {filename}")
-
-
-def fetch_data():
-    response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
-
-    if response.status_code == 200:
-        return response.json()
-
-    return {}
-
-
-if __name__ == "__main__":
-    write_log()
-
-    post = fetch_data()
-    print("Fetched Post Title:", post.get("title", "No title found"))
+    generate_log(logs)
